@@ -1,0 +1,371 @@
+/* ==========================================================================
+   Variables de Diseño y Reset Base (Paleta Verde Tech)
+   ========================================================================== */
+:host {
+  --bg-dark: #060b0d;          /* Fondo ultra oscuro con toque verdoso */
+  --bg-panel: #0d1518;         /* Panel del formulario */
+  --bg-input: #060b0d;         /* Fondo de los inputs */
+  --accent-color: #10b981;     /* Verde Esmeralda principal */
+  --accent-hover: #059669;     /* Verde más oscuro para hover */
+  --accent-neon: #22c55e;      /* Verde Neón para detalles brillantes */
+  --text-main: #f0fdf4;        /* Blanco con un ligero tinte verde menta */
+  --text-muted: #748880;       /* Gris verdoso para textos secundarios */
+  --border-color: #1e2f29;     /* Bordes sutiles en tono verde pino */
+  --error-color: #f43f5e;      /* Rojo para alertas de error */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  display: block;
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* Box sizing universal */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Contenedor Principal (Shell)
+   ========================================================================== */
+.login-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cambio a pantalla dividida en Escritorio */
+@media (min-width: 1024px) {
+  .login-shell {
+    grid-template-columns: 45% 55%;
+  }
+}
+
+/* ==========================================================================
+   Panel Izquierdo: Branding / Bienvenida
+   ========================================================================== */
+.login-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem;
+  background: radial-gradient(circle at top left, #064e3b, #060b0d);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-color);
+}
+
+@media (min-width: 1024px) {
+  .login-brand {
+    border-bottom: none;
+    border-right: 1px solid var(--border-color);
+    padding: 4rem;
+  }
+}
+
+/* Textura de ruido sutil */
+.brand-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.brand-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Logo (SoporteTech) */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 4rem;
+}
+
+.logo-mark {
+  color: var(--accent-neon);
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+/* Textos de Bienvenida */
+.brand-tagline {
+  display: flex;
+  flex-direction: column;
+}
+
+.tagline-main {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.tagline-main.accent {
+  background: linear-gradient(to right, #a7f3d0, #f0fdf4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.tagline-sub {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  max-width: 24rem;
+}
+
+/* ==========================================================================
+   Panel Derecho: El Formulario
+   ========================================================================== */
+.login-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  background-color: var(--bg-panel);
+}
+
+@media (min-width: 1024px) {
+  .login-form-panel {
+    padding: 4rem;
+  }
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Cabecera del Formulario */
+.form-header {
+  margin-bottom: 2.5rem;
+}
+
+.form-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.5rem;
+}
+
+.form-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Formulario e Inputs */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #d1fae5;
+}
+
+.field-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Iconos integrados en los inputs */
+.field-icon {
+  position: absolute;
+  left: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.field-input::placeholder {
+  color: #334e43;
+}
+
+/* Estados Focus / Interacción */
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+
+.field-group:focus-within .field-icon {
+  color: var(--accent-neon);
+}
+
+/* Botón de Mostrar/Ocultar Contraseña */
+.toggle-pass {
+  position: absolute;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-pass:hover {
+  color: var(--text-main);
+}
+
+.toggle-pass svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ==========================================================================
+   Alertas de Error Globales
+   ========================================================================== */
+.error-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  color: #fda4af;
+  animation: fadeIn 0.3s ease;
+}
+
+.error-bar svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Botón de Envío (Submit) y Animación de Carga
+   ========================================================================== */
+.btn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.85rem;
+  background-color: var(--accent-color);
+  color: #060b0d; /* Texto oscuro sobre fondo claro para legibilidad */
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.btn-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-submit svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-submit:hover svg:not(.spinner) {
+  transform: translateX(3px);
+}
+
+/* Spinner de carga de Angular */
+.spinner {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid rgba(6, 11, 13, 0.3);
+  border-radius: 50%;
+  border-top-color: #060b0d;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ==========================================================================
+   Footer (Enlace de Registro)
+   ========================================================================== */
+.form-footer {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.form-footer span {
+  color: var(--text-muted);
+}
+
+.link-login {
+  color: var(--accent-neon);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.link-login:hover {
+  color: #4ade80;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Animaciones
+   ========================================================================== */
+@keyframes spin {
+  to { transform: rotate(360deg

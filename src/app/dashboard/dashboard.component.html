@@ -1,0 +1,79 @@
+<div class="dashboard">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-mark">■</span>
+      <span class="logo-text">SoporteTech</span>
+    </div>
+    <div class="user-info">
+      <div class="user-meta">
+        <span class="user-role">Agente</span>
+        <span class="user-name">{{ user()?.name }}</span>
+      </div>
+      <button class="btn-logout" (click)="logout()">
+        <span>Cerrar sesión</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="logout-icon">
+          <path d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="welcome">
+      <h1>Panel de Soporte, <span class="accent">{{ user()?.name }}</span></h1>
+      <p>Monitoreo de infraestructura e incidencias en tiempo real.</p>
+    </div>
+
+    <div class="cards">
+      
+      <div class="card">
+        <div class="card-icon alert-zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-12h9.75c1.05 0 1.575 0 1.977.204a2 2 0 01.869.87C20.25 7.425 20.25 7.95 20.25 9v6c0 1.05 0 1.575-.204 1.977a2 2 0 01-.87.869c-.401.204-.926.204-1.976.204H7.5M3.75 6v12M3.75 9h3.75M3.75 15h3.75"/>
+          </svg>
+        </div>
+        <div class="card-info">
+          <span class="card-label">Tickets Abiertos</span>
+          <span class="card-value">24</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon tech-zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+          </svg>
+        </div>
+        <div class="card-info">
+          <span class="card-label">Técnicos Activos</span>
+          <span class="card-value">8</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon critical-zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="card-info">
+          <span class="card-label">SLA en Riesgo</span>
+          <span class="card-value danger">5</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon server-zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5.25 14.25h13.5m-13.5 4.5h13.5M5.25 9.75h13.5m-13.5-4.5h13.5M4.5 19.5h15a1.5 1.5 0 001.5-1.5v-12a1.5 1.5 0 00-1.5-1.5h-15A1.5 1.5 0 003 6v12a1.5 1.5 0 001.5 1.5z"/>
+          </svg>
+        </div>
+        <div class="card-info">
+          <span class="card-label">Nodos Activos</span>
+          <span class="card-value">112</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
